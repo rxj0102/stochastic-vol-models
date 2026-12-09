@@ -23,7 +23,11 @@ semi-analytical **Heston Greeks** - packaged as a Python library, a live
   *Little Heston Trap* formulations, vectorised over the frequency argument.
 - **Three Fourier pricers** that agree to **< 1 bp** of implied volatility:
   Carr-Madan FFT (whole smile per transform), COS (exponential convergence,
-  the default), and Lewis (single contour integral).
+  the default), and Lewis (single contour integral). `tests/test_fourier_agreement.py`
+  checks this for maturities 0.1 to 2 years and strikes 70 to 130 on every option worth at
+  least 1e-5 per 100 of spot. Below that the FFT's absolute error exceeds the price (at
+  T = 0.1, K = 130, COS gives 8e-8 and Carr-Madan 0), so the implied volatilities of those
+  far-wing options are not comparable.
 - **Simulation schemes**: full-truncation Euler, Milstein, Andersen's
   **Quadratic-Exponential (QE)** (non-negative variance, low bias) and a
   near-exact **Broadie-Kaya** scheme built on the exact CIR transition.
